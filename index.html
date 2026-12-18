@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحميل التطبيق</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding:60px 20px}
+a.btn{display:inline-block;background:#01875f;color:#fff;
+padding:16px 32px;border-radius:12px;font-size:20px;text-decoration:none}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px">
-<h2>جاري فتح Google Play...</h2>
-<p><a id="store" href="https://play.google.com/store/apps/details?id=go.learn.languages.French.mahjong">إذا لم يفتح، اضغط هنا</a></p>
+<body>
+<h2>French Mahjong</h2>
+<p><a class="btn" id="go" href="market://details?id=go.learn.languages.French.mahjong">تحميل من Google Play</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=go.learn.languages.French.mahjong">فتح في المتصفح</a></p>
 <script>
-var id = "go.learn.languages.French.mahjong";
-var ua = navigator.userAgent;
-if (/Android/i.test(ua)) {
-  window.location.href = "intent://details?id=" + id +
-    "#Intent;scheme=market;package=com.android.vending;" +
-    "S.browser_fallback_url=" +
-    encodeURIComponent("https://play.google.com/store/apps/details?id=" + id) + ";end";
-} else {
-  window.location.href = "https://play.google.com/store/apps/details?id=" + id;
+if (!/Android/i.test(navigator.userAgent)) {
+  document.getElementById("go").href =
+    "https://play.google.com/store/apps/details?id=go.learn.languages.French.mahjong";
 }
 </script>
 </body>
